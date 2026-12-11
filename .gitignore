@@ -1,0 +1,17 @@
+# Exclude editable design source files and internal docs
+*.fig
+*.docx
+*.psd
+*.ai
+
+# Exclude video/showreel build outputs and agent tooling
+brag-output/
+showreel-output/
+.agents/
+skills-lock.json
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sreeharsha P. | UI/UX Designer, Brand Systems &amp; 2D Artist</title>
+  <meta name="description" content="Portfolio of Sreeharsha P., UI/UX Designer, Brand Identity Architect, and 2D Artist based in Hyderabad." />
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Tactile SVG Paper/Film Grain Overlay -->
+  <svg class="grain-overlay" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)" />
+  </svg>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-top">
+      <span class="mono-tag">SREEHARSHA P. · PORTFOLIO ARCHIVE</span>
+      <span class="mono-tag">HYD, IN · 2026</span>
+    </div>
+    <div class="preloader-center">
+      <div class="preloader-wordmark">SREEHARSHA<span class="accent-dot">.</span></div>
+      <div class="preloader-counter" id="preloader-counter">000</div>
+    </div>
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar" id="preloader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Floating Hover Preview Card (Desktop Index) -->
+  <div class="hover-preview" id="hover-preview" aria-hidden="true">
+    <div class="hover-preview-inner">
+      <img id="hover-preview-img" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- Minimalist Architectural Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark magnetic" data-cursor="TOP">
+        <span class="brand-sigil">
+          <img src="SREEHARSHA_PORTFOLIO/Personal Illustrations/Harsha_About-Me.png" alt="Sreeharsha P." />
+        </span>
+        <span class="brand-name">Sreeharsha P.</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link" data-cursor="01">Work</a>
+        <a href="#identity" class="nav-link" data-cursor="02">Identity</a>
+        <a href="#artwork" class="nav-link" data-cursor="03">Artwork</a>
+        <a href="#craft-lab" class="nav-link" data-cursor="04">Craft Lab</a>
+        <a href="#characters" class="nav-link" data-cursor="05">In Progress</a>
+        <a href="#about" class="nav-link" data-cursor="06">Harsha</a>
+      </nav>
+
+      <div class="header-meta">
+        <div class="live-clock" title="Hyderabad Local Time">
+          <span class="status-pulse"></span>
+          <span class="mono-tag" id="ist-clock">HYD 00:00 IST</span>
+        </div>
+        <button class="resume-pill-btn magnetic" id="header-resume-btn" type="button" data-cursor="RESUMES">
+          Resumes ↗
+        </button>
+        <button class="theme-toggle magnetic" id="theme-toggle" type="button" aria-label="Toggle color theme" data-cursor="THEME">
+          <span class="theme-toggle-track">
+            <span class="theme-label-dark">DARK</span>
+            <span class="theme-label-light">PAPER</span>
+          </span>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="#work" class="mobile-nav-link"><span>01</span> Work</a>
+      <a href="#identity" class="mobile-nav-link"><span>02</span> Identity</a>
+      <a href="#artwork" class="mobile-nav-link"><span>03</span> Artwork</a>
+      <a href="#craft-lab" class="mobile-nav-link"><span>04</span> Craft Lab</a>
+      <a href="#characters" class="mobile-nav-link"><span>05</span> In Progress</a>
+      <a href="#about" class="mobile-nav-link"><span>06</span> Harsha</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <button type="button" class="btn-primary mobile-drawer-resume" id="mobile-drawer-resume-btn">
+        <span>Download My Resumes</span>
+        <span>↗</span>
+      </button>
+      <span class="mono-tag">Hyderabad, India · IST</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 01 · HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-meta-row reveal-up">
+          <div class="availability-pill">
+            <span class="status-pulse"></span>
+            <span class="mono-tag">AVAILABLE FOR PRODUCT, BRAND &amp; 2D ART ROLES</span>
+          </div>
+          <span class="mono-tag">HYDERABAD, INDIA · PORTFOLIO OF SREEHARSHA P.</span>
+        </div>
+
+        <div class="hero-identity-block">
+          <span class="mono-tag hero-eyebrow">HELLO, YOU ARE EXPLORING THE WORK OF</span>
+          <h1 class="hero-headline">
+            <span class="line-wrap"><span class="line-inner hero-my-name">SREEHARSHA</span></span>
+            <span class="line-wrap"><span class="line-inner hero-sub-headline">Crafting <em class="serif-italic">Digital</em> Products, <em class="serif-italic">Brands</em></span></span>
+            <span class="line-wrap"><span class="line-inner hero-sub-headline">&amp; 2D Worlds.</span></span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <div class="hero-intro reveal-up">
+            <p class="lead-copy">
+              Welcome to my studio archive. I am <strong>Sreeharsha</strong>, a multidisciplinary designer and illustrator based in Hyderabad. From end-to-end digital product ecosystems and brand identities to 2D character art, every project here is built with quiet clarity and tactile craft.
+            </p>
+            <div class="hero-actions">
+              <a href="#work" class="btn-primary magnetic" data-cursor="EXPLORE">
+                <span>Explore Selected Work</span>
+                <span class="btn-arrow">↗</span>
+              </a>
+              <button type="button" class="btn-ghost magnetic" id="hero-resume-btn" data-cursor="RESUMES">
+                <span>Download My Resumes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Card Interactive Discipline Stack (Digital Experience, Brand Identity, Illustration) -->
+          <div class="hero-visual-stack reveal-up">
+            <a href="#artwork" class="stack-card stack-back-far" data-cursor="ARTWORK">
+              <img src="SREEHARSHA_PORTFOLIO/04_ILLUSTRATION_AND_ARTWORK/Charminar_Goldenlight_reflection.png" alt="Illustration project preview" loading="eager" />
+              <div class="stack-caption">
+                <span class="mono-tag">03 · ILLUSTRATION</span>
+                <span>Visual Storytelling ↗</span>
+              </div>
+            </a>
+            <a href="#identity" class="stack-card stack-back stack-brand-logos" data-cursor="IDENTITY">
+              <div class="stack-logos-grid" aria-label="Brand Identity Logos">
+                <img src="SREEHARSHA_PORTFOLIO/02_BRAND_IDENTITY/Nexora/02_Logos_And_Identity/Horizontal logo.svg" alt="Nexora logo" />
+                <img src="SREEHARSHA_PORTFOLIO/02_BRAND_IDENTITY/Payo/02_Logos_And_Identity/Main_logo.svg" alt="Payo logo" />
+                <img src="SREEHARSHA_PORTFOLIO/02_BRAND_IDENTITY/Vybe_Fit/02_Logos_And_Identity/Primary Logo.svg" alt="Vybe Fit logo" />
+                <img src="SREEHARSHA_PORTFOLIO/02_BRAND_IDENTITY/Luma_Skin/Logos/Horizontal_Logo.svg" alt="Luma Skin logo" />
+                <img src="SREEHARSHA_PORTFOLIO/02_BRAND_IDENTITY/Brewly/Dark_version-Logo.svg" alt="Brewly logo" />
+              </div>
+              <div class="stack-caption">
+                <span class="mono-tag">02 · BRAND IDENTITY</span>
+                <span>Identity Systems ↗</span>
+              </div>
+            </a>
+            <a href="#work" class="stack-card stack-front" id="hero-parallax-card" data-cursor="WORK">
+              <img src="SREEHARSHA_PORTFOLIO/01_DIGITAL_EXPERIENCES/Data_Rebound/Thumbnails/Thumbnails.png" alt="Data Rebound showcase" loading="eager" fetchpriority="high" />
+              <div class="stack-caption">
+                <span class="mono-tag">01 · DIGITAL EXPERIENCE</span>
+                <span>Data Rebound ↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee Ticker -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>SREEHARSHA P.</span>
+          <span class="marquee-sep">✦</span>
+          <span>DIGITAL EXPERIENCES</span>
+          <span class="marquee-sep">✦</span>
+          <span>BRAND IDENTITY SYSTEMS</span>
+          <span class="marquee-sep">✦</span>
+          <span>WIREFRAME ARCHITECTURE</span>
+          <span class="marquee-sep">✦</span>
+          <span>CHARACTER &amp; 2D ART</span>
+          <span class="marquee-sep">✦</span>
+          <span>SREEHARSHA P.</span>
+          <span class="marquee-sep">✦</span>
+          <span>DIGITAL EXPERIENCES</span>
+          <span class="marquee-sep">✦</span>
+          <span>BRAND IDENTITY SYSTEMS</span>
+          <span class="marquee-sep">✦</span>
+          <span>WIREFRAME ARCHITECTURE</span>
+          <span class="marquee-sep">✦</span>
+          <span>CHARACTER &amp; 2D ART</span>
+          <span class="marquee-sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · SELECTED DIGITAL EXPERIENCES (CASE STUDIES) -->
+    <section class="section-block" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-tag section-kicker">01 / DIGITAL EXPERIENCES</span>
+            <h2 class="section-title">Selected <em class="serif-italic">Case Studies</em></h2>
+          </div>
+          <p class="section-note">
+            Four end-to-end product systems: Data Rebound, WaggleFolk, RepMax, and StepGo. Click any project to inspect its product mockups and full continuous case study.
+          </p>
+        </div>
+
+        <div class="case-index-list" id="case-index-list"></div>
+        <div class="case-cards-grid" id="case-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03 · BRAND IDENTITY & LOGO ATELIER -->
+    <section class="section-block section-bordered" id="identity">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-tag section-kicker">02 / BRAND ARCHITECTURE</span>
+            <h2 class="section-title">Identity <em class="serif-italic">&amp;</em> Logo Systems</h2>
+          </div>
+          <div class="surface-switcher">
+            <span class="mono-tag">PREVIEW SURFACE:</span>
+            <button type="button" class="surface-btn" data-surface="dark">Obsidian</button>
+            <button type="button" class="surface-btn active" data-surface="light">Bone Paper</button>
+          </div>
+        </div>
+
+        <div class="brand-grid" id="brand-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03 · VISUAL STORYTELLING (THIRD SECTION) -->
+    <section class="section-block section-bordered" id="artwork">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-tag section-kicker">03 / VISUAL STORYTELLING</span>
+            <h2 class="section-title">Illustration <em class="serif-italic">Projects</em></h2>
+          </div>
+          <p class="section-note">
+            Grouped narrative projects: Mimi's Storybook, Late Night Study, architectural landmarks, and standalone illustrative scenes. Click any artwork to browse the collection.
+          </p>
+        </div>
+
+        <div class="illustration-projects" id="illustration-projects"></div>
+      </div>
+    </section>
+
+    <!-- 04 · UI/UX CRAFT LAB (FOURTH SECTION) -->
+    <section class="section-block section-bordered" id="craft-lab">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-tag section-kicker">04 / UI/UX CRAFT LAB</span>
+            <h2 class="section-title">From <em class="serif-italic">Wireframe</em> to Pixel</h2>
+          </div>
+          <p class="section-note">
+            Drag the divider below to inspect how structural low-fidelity wireframes evolve into finished high-fidelity interfaces across mobile apps, websites, and web apps.
+          </p>
+        </div>
+
+        <!-- Interactive Low-Fi / High-Fi Comparison Stage -->
+        <div class="compare-stage">
+          <div class="compare-tabs" id="compare-tabs" role="tablist" aria-label="Select project comparison"></div>
+
+          <div class="compare-viewport" id="compare-viewport" data-cursor="DRAG">
+            <img class="compare-img compare-hifi" id="compare-hifi" src="" alt="High-fidelity UI design" draggable="false" />
+            <div class="compare-lowfi-wrap" id="compare-lowfi-wrap">
+              <img class="compare-img compare-lowfi" id="compare-lowfi" src="" alt="Low-fidelity wireframe" draggable="false" />
+            </div>
+            <div class="compare-divider" id="compare-divider" role="slider" aria-label="Wireframe to high-fidelity comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+              <div class="compare-handle">
+                <span>◄</span>
+                <span>►</span>
+              </div>
+            </div>
+            <span class="compare-badge badge-left mono-tag">LOW-FI WIREFRAME</span>
+            <span class="compare-badge badge-right mono-tag">HIGH-FI UI</span>
+          </div>
+
+          <div class="compare-meta">
+            <span class="mono-tag" id="compare-meta-group">Website</span>
+            <span class="compare-meta-title" id="compare-meta-title">Brightpath: Online Courses</span>
+            <button type="button" class="board-btn" id="compare-open-full" data-cursor="FULL VIEW">Open Website-Scale View ↗</button>
+          </div>
+        </div>
+
+        <!-- Filterable Single-Screen Explorations (Default: Mobile Apps) -->
+        <div class="craft-gallery-header">
+          <h3 class="subsection-title">Single-Screen Explorations</h3>
+          <div class="filter-pills" id="craft-filters">
+            <button type="button" class="filter-pill" data-filter="all">All (25)</button>
+            <button type="button" class="filter-pill active" data-filter="mobile">Mobile Apps (10)</button>
+            <button type="button" class="filter-pill" data-filter="website">Websites (6)</button>
+            <button type="button" class="filter-pill" data-filter="webapp">Web Apps (9)</button>
+          </div>
+        </div>
+
+        <div class="craft-masonry" id="craft-masonry"></div>
+      </div>
+    </section>
+
+    <!-- 06 · ROLE WORKING PROCESS & STUDIO IN PROGRESS -->
+    <section class="section-block section-bordered" id="characters">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-tag section-kicker">05 / WORKING PROCESS &amp; STUDIO WIP</span>
+            <h2 class="section-title">Characters &amp; 2D worlds are being sculpted out of <em class="serif-italic">pixels</em> &amp; a little <em class="serif-italic">magic.</em></h2>
+          </div>
+        </div>
+
+        <div class="under-construction-wrap">
+          <img
+            src="SREEHARSHA_PORTFOLIO/Under_construction_Banners/under-construction-banner-Dark.png"
+            alt="Pardon the pixel dust. This section is under construction."
+            class="uc-banner uc-banner-dark"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="SREEHARSHA_PORTFOLIO/Under_construction_Banners/under-construction-banner - Paper.png"
+            alt="Pardon the pixel dust. This section is under construction."
+            class="uc-banner uc-banner-light"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · ABOUT HARSHA (WITH HARSHA ILLUSTRATED PORTRAIT) -->
+    <section class="section-block section-bordered" id="about">
+      <div class="container">
+        <span class="mono-tag section-kicker">06 / ABOUT SREEHARSHA P.</span>
+        <div class="about-grid">
+          <div class="about-left">
+            <h2 class="section-title">How <em class="serif-italic">Harsha</em> designs &amp; builds.</h2>
+            <figure class="about-portrait-frame">
+              <img src="SREEHARSHA_PORTFOLIO/Personal Illustrations/Harsha_About-Me.png" alt="Illustrated portrait of Sreeharsha P." loading="lazy" />
+            </figure>
+          </div>
+          <div class="about-right">
+            <p class="about-lead">
+              I am Sreeharsha, a Hyderabad-based UI/UX designer, brand systems builder, and 2D artist. My background spans both structured product thinking and hand-crafted visual storytelling, so I care equally about how an interface flows under real edge cases and how its personality feels on screen.
+            </p>
+            <div class="capabilities-grid">
+              <div class="cap-col">
+                <span class="mono-tag">WHAT HARSHA DOES</span>
+                <ul>
+                  <li>End-to-End UI/UX &amp; Product Systems</li>
+                  <li>Information Architecture &amp; User Flows</li>
+                  <li>Brand Identity, Logos &amp; Guidelines</li>
+                  <li>2D Concept Art &amp; Character Design</li>
+                  <li>Book &amp; Editorial Illustration</li>
+                </ul>
+              </div>
+              <div class="cap-col">
+                <span class="mono-tag">HARSHA'S TOOLKIT</span>
+                <ul>
+                  <li>Figma (Auto-Layout, Variables, Prototyping)</li>
+                  <li>Adobe Illustrator &amp; Vector Craft</li>
+                  <li>2D Digital Painting &amp; Character Sheets</li>
+                  <li>Framer, Webflow &amp; Front-End Craft</li>
+                  <li>Wireframing &amp; Multi-State Design</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- EDITORIAL FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <span class="mono-tag section-kicker">LET'S COLLABORATE WITH HARSHA</span>
+          <h2 class="footer-cta-title">Have a product, brand, or 2D world in mind?</h2>
+        </div>
+        <div class="footer-actions">
+          <div class="footer-btn-group">
+            <button type="button" class="btn-ghost magnetic" id="footer-resume-btn" data-cursor="RESUMES">
+              <span>Download My Resumes</span>
+            </button>
+            <button type="button" class="btn-primary magnetic" id="copy-email-btn" data-email="hello@sreeharsha.design" data-cursor="COPY">
+              <span id="copy-email-text">hello@sreeharsha.design</span>
+              <span class="btn-arrow">⧉</span>
+            </button>
+          </div>
+          <span class="mono-tag copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">SREEHARSHA</div>
+
+      <div class="footer-bottom">
+        <span class="mono-tag">© 2026 SREEHARSHA P. · HYDERABAD, INDIA</span>
+        <div class="footer-links">
+          <a href="#work" class="mono-tag">WORK</a>
+          <a href="#identity" class="mono-tag">IDENTITY</a>
+          <a href="#artwork" class="mono-tag">ARTWORK</a>
+          <a href="#craft-lab" class="mono-tag">CRAFT LAB</a>
+          <a href="#characters" class="mono-tag">IN PROGRESS</a>
+          <a href="#top" class="mono-tag">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY FULL-SCREEN DRAWER MODAL -->
+  <div class="case-modal" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="case-modal-backdrop" id="case-modal-backdrop"></div>
+    <div class="case-modal-panel" data-lenis-prevent>
+      <div class="modal-topbar">
+        <span class="mono-tag" id="modal-index">01 / CASE STUDY</span>
+        <div class="modal-topbar-actions">
+          <button type="button" class="modal-close magnetic" id="modal-close" aria-label="Close case study" data-cursor="CLOSE">
+            <span>ESC</span>
+            <span>✕</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-hero">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-tagline serif-italic" id="modal-tagline"></p>
+          <p class="modal-summary" id="modal-summary"></p>
+          <div class="modal-meta-strip">
+            <div>
+              <span class="mono-tag">DISCIPLINE</span>
+              <p id="modal-category"></p>
+            </div>
+            <div>
+              <span class="mono-tag">ROLE &amp; DELIVERABLES</span>
+              <p id="modal-role"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockups First -->
+        <div class="modal-section-block">
+          <span class="mono-tag modal-section-label">01 / PRODUCT MOCKUPS</span>
+          <div class="modal-mockups-stack" id="modal-mockups"></div>
+        </div>
+
+        <!-- Complete Continuous PNG Case Study -->
+        <div class="modal-section-block">
+          <div class="modal-pdf-header">
+            <span class="mono-tag modal-section-label">02 / COMPLETE CONTINUOUS CASE STUDY</span>
+          </div>
+          <div class="modal-case-png-stream" id="modal-case-png-stream"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEBSITE-SCALE CRAFT INSPECTION MODAL (LO-FI <-> HI-FI) -->
+  <div class="craft-modal" id="craft-modal" role="dialog" aria-modal="true" aria-labelledby="craft-modal-title" hidden>
+    <div class="case-modal-backdrop" id="craft-modal-backdrop"></div>
+    <div class="craft-modal-panel" data-lenis-prevent>
+      <div class="modal-topbar">
+        <div>
+          <span class="mono-tag" id="craft-modal-group">WEBSITE</span>
+          <h2 class="craft-modal-title" id="craft-modal-title"></h2>
+        </div>
+        <div class="craft-modal-controls">
+          <div class="craft-mode-switch" role="group" aria-label="View fidelity mode">
+            <button type="button" class="craft-mode-btn active" data-mode="hifi">High-Fi UI</button>
+            <button type="button" class="craft-mode-btn" data-mode="lowfi">Low-Fi Wireframe</button>
+            <button type="button" class="craft-mode-btn" data-mode="compare">Split Compare</button>
+          </div>
+          <button type="button" class="modal-close" id="craft-modal-close" aria-label="Close inspection">
+            <span>ESC</span>
+            <span>✕</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="craft-modal-viewport-wrap">
+        <div class="craft-scale-stage" id="craft-scale-stage">
+          <img id="craft-modal-hifi" class="craft-scale-img" src="" alt="" />
+          <div class="craft-scale-lowfi-wrap" id="craft-modal-lowfi-wrap" hidden>
+            <img id="craft-modal-lowfi" class="craft-scale-img" src="" alt="" />
+          </div>
+          <div class="compare-divider" id="craft-modal-divider" hidden>
+            <div class="compare-handle">
+              <span>◄</span>
+              <span>►</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME MASCOT SELECTOR OVERLAY -->
+  <div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="case-modal-backdrop" id="resume-modal-backdrop"></div>
+    <div class="resume-modal-panel" data-lenis-prevent>
+      <div class="modal-topbar">
+        <span class="mono-tag">SREEHARSHA P. · DOWNLOAD MY RESUMES</span>
+        <button type="button" class="modal-close" id="resume-modal-close" aria-label="Close resume selector">
+          <span>ESC</span>
+          <span>✕</span>
+        </button>
+      </div>
+      <div class="resume-modal-intro">
+        <h2 class="section-title" id="resume-modal-title">Pick a <em class="serif-italic">Role</em>, grab the Resume.</h2>
+        <p class="section-note">Select any of Harsha's illustrated role personas below to choose between the Illustrative Resume or the ATS-friendly B&amp;W version.</p>
+      </div>
+      <div class="resume-mascot-grid" id="resume-mascot-grid"></div>
+    </div>
+  </div>
+
+  <!-- RESUME FORMAT CHOICE POP-UP (ATS VS. ILLUSTRATIVE) -->
+  <div class="resume-format-modal" id="resume-format-modal" role="dialog" aria-modal="true" aria-labelledby="format-modal-title" hidden>
+    <div class="case-modal-backdrop" id="format-modal-backdrop"></div>
+    <div class="resume-format-panel">
+      <div class="modal-topbar">
+        <span class="mono-tag" id="format-modal-role">ROLE RESUME</span>
+        <button type="button" class="modal-close" id="format-modal-close" aria-label="Close format choice">
+          <span>ESC</span>
+          <span>✕</span>
+        </button>
+      </div>
+      <h3 class="format-question" id="format-modal-title">
+        Would you like the ATS-friendly black &amp; white resume or the illustrative resume?
+      </h3>
+      <p class="format-subtext" id="format-status-msg" aria-live="polite">
+        Choose your preferred style for Harsha's <strong id="format-role-name"></strong> resume:
+      </p>
+      <div class="format-actions">
+        <button type="button" class="btn-primary" id="btn-download-illustrative">
+          <span>Yes, download the illustrative</span>
+          <span class="btn-arrow">✦</span>
+        </button>
+        <a id="btn-download-ats" href="#" download class="btn-ghost">
+          <span>No, I'm boring (ATS-Friendly B&amp;W)</span>
+          <span class="btn-arrow">↓</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (IDENTITY SHEETS + NEXT/PREV GALLERY FOR ILLUSTRATIONS) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image" hidden>‹</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image" hidden>›</button>
+    <figure class="lightbox-figure" id="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption-bar">
+        <span class="mono-tag" id="lightbox-caption"></span>
+        <span class="mono-tag" id="lightbox-counter" hidden></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
