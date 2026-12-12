@@ -219,16 +219,36 @@ button {
 
 .preloader-center {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.preloader-avatar {
+  width: clamp(76px, 10vw, 108px);
+  height: clamp(76px, 10vw, 108px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #5e8bff;
+  background: #16181c;
+}
+
+.preloader-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .preloader-wordmark {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 5rem);
+  font-size: clamp(1.65rem, 5.4vw, 4.5rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .accent-dot {
@@ -237,8 +257,9 @@ button {
 
 .preloader-counter {
   font-family: var(--font-mono);
-  font-size: clamp(1.5rem, 4vw, 3.2rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(1.35rem, 3.6vw, 2.5rem);
+  letter-spacing: 0.04em;
+  color: #5e8bff;
 }
 
 .preloader-bar-wrap {
@@ -406,7 +427,7 @@ button {
    HERO SECTION
    ========================================================================== */
 .hero-section {
-  padding-top: clamp(2.25rem, 5vh, 4rem);
+  padding-top: clamp(3rem, 7vh, 5.25rem);
   overflow: hidden;
 }
 
@@ -416,9 +437,9 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding-bottom: 1.15rem;
+  padding-bottom: 1.35rem;
   border-bottom: 1px solid var(--border);
-  margin-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+  margin-bottom: clamp(2rem, 4.5vh, 3.25rem);
 }
 
 .availability-pill {
@@ -484,16 +505,49 @@ button {
 .hero-bottom-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(2.25rem, 5.5vw, 5rem);
   align-items: end;
-  padding-bottom: clamp(3rem, 6vh, 4.75rem);
+  padding-bottom: clamp(4rem, 7.5vh, 6rem);
 }
 
 .lead-copy {
   font-size: clamp(0.98rem, 1.25vw, 1.12rem);
   color: var(--ink-muted);
   max-width: 54ch;
-  margin-bottom: 1.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-toolkit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.36rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tool-badge:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.tool-badge svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .lead-copy strong {
@@ -708,7 +762,7 @@ button {
    SECTIONS SHARED
    ========================================================================== */
 .section-block {
-  padding-block: clamp(3.75rem, 7vw, 6.25rem);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
@@ -723,7 +777,7 @@ button {
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .section-kicker {
@@ -1070,7 +1124,7 @@ button {
 .illustration-projects {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.75rem;
 }
 
 .illus-project-card {
@@ -1749,6 +1803,8 @@ button {
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #0f1012;
+  touch-action: pan-y;
+  user-select: none;
 }
 
 .craft-scale-stage.is-mobile-frame {
@@ -1759,12 +1815,58 @@ button {
   width: 100%;
   height: auto;
   display: block;
+  pointer-events: none;
 }
 
 .craft-scale-lowfi-wrap {
   position: absolute;
   inset: 0;
   clip-path: inset(0 50% 0 0);
+  pointer-events: none;
+}
+
+.craft-scale-lowfi-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+#craft-modal-divider {
+  touch-action: none;
+}
+
+#craft-modal-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0 -22px;
+}
+
+.craft-compare-bar[hidden] {
+  display: none;
+}
+
+.craft-compare-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 30;
+  width: min(420px, calc(100vw - 2rem));
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.craft-compare-bar input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: ew-resize;
 }
 
 /* Role Mascots & Resume Overlay Modal */
@@ -2240,6 +2342,7 @@ button {
   }
 
   .case-modal-panel,
+  .craft-modal-panel,
   .resume-modal-panel,
   .resume-format-panel {
     width: 100%;
@@ -2247,7 +2350,7 @@ button {
     max-height: 100dvh;
     border-radius: 0;
     border: none;
-    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 
   .lightbox {

@@ -426,10 +426,10 @@ export const ILLUSTRATION_PROJECTS = [
   },
   {
     id: 'illustrative-scenes',
-    title: 'Illustrative Scenes & Character Moods',
-    subtitle: 'Narrative Scenes & Standalone Characters',
+    title: 'Illustrative Scenes',
+    subtitle: 'Narrative Environment & Story Moments',
     description:
-      'Expressive standalone scene compositions and character-driven mood illustrations.',
+      'Expressive standalone scene compositions built around mood, color, and environmental storytelling.',
     pieces: [
       {
         label: 'Illustrative Scene I',
@@ -438,7 +438,16 @@ export const ILLUSTRATION_PROJECTS = [
       {
         label: 'Illustrative Scene II',
         src: 'SREEHARSHA_PORTFOLIO/04_ILLUSTRATION_AND_ARTWORK/Illustrative scenes/Scene_2.png'
-      },
+      }
+    ]
+  },
+  {
+    id: 'sad-panda',
+    title: 'Sad Panda',
+    subtitle: 'Standalone Character Mood Illustration',
+    description:
+      'An expressive standalone character artwork exploring emotion, quiet humor, and soft painted texture.',
+    pieces: [
       {
         label: 'Sad Panda',
         src: 'SREEHARSHA_PORTFOLIO/04_ILLUSTRATION_AND_ARTWORK/Sad_Panda.jpeg'
@@ -481,7 +490,7 @@ export const RESUME_MASCOTS = [
   {
     id: 'game',
     role: '2D Game Artist',
-    subtitle: 'Assets, Sprites & World Art',
+    subtitle: 'Assets, Sprites & 2D Visual Development',
     avatar: 'SREEHARSHA_PORTFOLIO/Personal Illustrations/Game art -Harsha.png',
     atsFile: 'SREEHARSHA_PORTFOLIO/Portfolios/Sreeharsha_P_2D_Game_Artist.pdf',
     atsFilename: 'Sreeharsha_P_2D_Game_Artist.pdf',

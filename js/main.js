@@ -417,6 +417,8 @@ function openCraftModal(craftId) {
   const lowfiImg = document.getElementById('craft-modal-lowfi');
   const lowfiWrap = document.getElementById('craft-modal-lowfi-wrap');
   const divider = document.getElementById('craft-modal-divider');
+  const compareBar = document.getElementById('craft-compare-bar');
+  const compareRange = document.getElementById('craft-compare-range');
   const modeBtns = document.querySelectorAll('.craft-mode-btn');
 
   titleEl.textContent = item.title;
@@ -426,20 +428,29 @@ function openCraftModal(craftId) {
   hifiImg.src = encodePath(item.hifi);
   lowfiImg.src = encodePath(item.lowfi);
 
+  const setSplit = (pct) => {
+    const clamped = Math.max(4, Math.min(96, pct));
+    lowfiWrap.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+    divider.style.left = `${clamped}%`;
+    if (compareRange) compareRange.value = String(Math.round(clamped));
+  };
+
   const setMode = (mode) => {
     modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
     if (mode === 'hifi') {
       lowfiWrap.hidden = true;
       divider.hidden = true;
+      if (compareBar) compareBar.hidden = true;
     } else if (mode === 'lowfi') {
       lowfiWrap.hidden = false;
       lowfiWrap.style.clipPath = 'inset(0 0% 0 0)';
       divider.hidden = true;
+      if (compareBar) compareBar.hidden = true;
     } else {
       lowfiWrap.hidden = false;
-      lowfiWrap.style.clipPath = 'inset(0 50% 0 0)';
       divider.hidden = false;
-      divider.style.left = '50%';
+      if (compareBar) compareBar.hidden = false;
+      setSplit(50);
     }
   };
 
@@ -447,25 +458,58 @@ function openCraftModal(craftId) {
     btn.onclick = () => setMode(btn.dataset.mode);
   });
 
-  let dragging = false;
-  stage.onpointerdown = (e) => {
-    if (divider.hidden) return;
-    dragging = true;
-    stage.setPointerCapture(e.pointerId);
+  if (compareRange) {
+    compareRange.oninput = (e) => setSplit(Number(e.target.value));
+  }
+
+  let draggingDivider = false;
+  const updateFromClientX = (clientX) => {
     const rect = stage.getBoundingClientRect();
-    const pct = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
-    lowfiWrap.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    divider.style.left = `${pct}%`;
+    if (!rect.width) return;
+    setSplit(((clientX - rect.left) / rect.width) * 100);
+  };
+
+  divider.onpointerdown = (e) => {
+    if (divider.hidden) return;
+    e.stopPropagation();
+    draggingDivider = true;
+    try {
+      divider.setPointerCapture(e.pointerId);
+    } catch {}
+    updateFromClientX(e.clientX);
+  };
+  divider.onpointermove = (e) => {
+    if (!draggingDivider || divider.hidden) return;
+    updateFromClientX(e.clientX);
+  };
+  divider.onpointerup = () => {
+    draggingDivider = false;
+  };
+  divider.onpointercancel = () => {
+    draggingDivider = false;
+  };
+
+  // Allow tapping anywhere on stage in compare mode, plus horizontal touch swipe
+  let stageDragging = false;
+  stage.onpointerdown = (e) => {
+    if (divider.hidden || e.target.closest('#craft-modal-divider')) return;
+    updateFromClientX(e.clientX);
+    if (e.pointerType === 'mouse') {
+      stageDragging = true;
+      try {
+        stage.setPointerCapture(e.pointerId);
+      } catch {}
+    }
   };
   stage.onpointermove = (e) => {
-    if (!dragging || divider.hidden) return;
-    const rect = stage.getBoundingClientRect();
-    const pct = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
-    lowfiWrap.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    divider.style.left = `${pct}%`;
+    if (!stageDragging || divider.hidden) return;
+    updateFromClientX(e.clientX);
   };
   stage.onpointerup = () => {
-    dragging = false;
+    stageDragging = false;
+  };
+  stage.onpointercancel = () => {
+    stageDragging = false;
   };
 
   setMode('hifi');
